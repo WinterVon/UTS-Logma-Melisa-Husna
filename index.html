@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Zakat Lengkap</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #ede9fe, #ffffff);
+        color: #333;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #3b82f6;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 3px rgba(59,130,246,0.2);
+    }
+
+    .container {
+        max-width: 800px;
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        margin: auto;
+    }
+
+    .section {
+        margin-bottom: 25px;
+        padding: 15px 20px;
+        border-radius: 12px;
+        background: linear-gradient(to right, #eef2ff, #f0f9ff);
+        border: 1px solid #c7d2fe;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 500;
+        color: #4338ca;
+    }
+
+    input[type="number"], select {
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #c7d2fe;
+        margin-top: 5px;
+        background: #f9fafb;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.2);
+        accent-color: #6366f1;
+        margin-right: 6px;
+    }
+
+    button {
+        background-color: #6366f1;
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #4f46e5;
+        transform: scale(1.03);
+        box-shadow: 0 3px 10px rgba(99,102,241,0.3);
+    }
+
+    .result {
+        margin-top: 25px;
+        padding: 20px;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+    .checkbox-group {
+        margin-left: 15px;
+        background: #f9fafb;
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+
+    .title {
+        color: #2563eb;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .logic, .argument {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        background: #f0f4ff;
+        border-left: 4px solid #6366f1;
+    }
+
+    .logic strong, .argument strong {
+        color: #4f46e5;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kalkulator Zakat Lengkap</h1>
+
+    <div class="section">
+        <p><strong>NIM:</strong> 256512012</p>
+        <p><strong>Nama:</strong> Melisa Husna</p>
+        <p><strong>Kelas:</strong> Informatika-Logika Matematika</p>
+        <p><strong>Dosen:</strong> Iin, M.Kom</p>
+        <p><strong>Kampus:</strong> Ma'soem University</p>
+    </div>
+
+    <div class="section">
+        <h3 class="title">Pilih dan Masukkan Data Zakat</h3>
+
+        <label><input type="checkbox" id="chkEmas"> Zakat Emas</label>
+        <div class="checkbox-group" id="emasGroup" style="display:none;">
+            Jumlah emas (gram): <input type="number" id="jumlahEmas" min="0">
+            Lama kepemilikan (tahun): <input type="number" id="haulEmas" min="0">
+        </div>
+
+        <label><input type="checkbox" id="chkPertanian"> Zakat Pertanian</label>
+        <div class="checkbox-group" id="pertanianGroup" style="display:none;">
+            Hasil panen (kg): <input type="number" id="hasilPanen" min="0">
+            Jenis irigasi:
+            <select id="irigasi">
+                <option value="alami">Alami (10%)</option>
+                <option value="buatan">Buatan (5%)</option>
+            </select>
+        </div>
+
+        <label><input type="checkbox" id="chkPenghasilan"> Zakat Penghasilan</label>
+        <div class="checkbox-group" id="penghasilanGroup" style="display:none;">
+            Penghasilan bulanan (Rp): <input type="number" id="penghasilan" min="0">
+            Pengeluaran bulanan (Rp): <input type="number" id="pengeluaran" min="0">
+        </div>
+
+        <label><input type="checkbox" id="chkHartaLain"> Harta Lain</label>
+        <div class="checkbox-group" id="hartaLainGroup" style="display:none;">
+            <p class="title">Masukkan Nilai Masing-masing Harta:</p>
+            <label>Perak (gram): <input type="number" id="perak" min="0"></label>
+            <label>Uang dan surat berharga (Rp): <input type="number" id="uang" min="0"></label>
+            <label>Perniagaan (Rp): <input type="number" id="perniagaan" min="0"></label>
+            <label>Peternakan/Perikanan (Rp): <input type="number" id="peternakan" min="0"></label>
+            <label>Pertambangan (Rp): <input type="number" id="pertambangan" min="0"></label>
+            <label>Investasi (Rp): <input type="number" id="investasi" min="0"></label>
+            <label>Tabungan (Rp): <input type="number" id="tabungan" min="0"></label>
+            <label>Rikaz (Rp): <input type="number" id="rikaz" min="0"></label>
+        </div>
+
+        <button onclick="hitungZakat()">💠 Hitung Total Zakat</button>
+    </div>
+
+    <div class="result" id="hasil"></div>
+    <div class="logic" id="logika"></div>
+    <div class="argument" id="argumen"></div>
+</div>
+
+<script>
+    const kursEmas = 2321000; // Rp/gram emas
+
+    const toggleGroup = (checkboxId, groupId) => {
+        document.getElementById(checkboxId).addEventListener("change", function() {
+            document.getElementById(groupId).style.display = this.checked ? "block" : "none";
+        });
+    };
+
+    toggleGroup("chkEmas", "emasGroup");
+    toggleGroup("chkPertanian", "pertanianGroup");
+    toggleGroup("chkPenghasilan", "penghasilanGroup");
+    toggleGroup("chkHartaLain", "hartaLainGroup");
+
+    function hitungZakat() {
+        let totalZakat = 0;
+        let output = "";
+        let argumenText = "";
+
+        // Zakat Emas
+        if (document.getElementById("chkEmas").checked) {
+            const emas = Number(document.getElementById("jumlahEmas").value);
+            const haul = Number(document.getElementById("haulEmas").value);
+            if (emas >= 85 && haul >= 1) {
+                const zakatEmas = (emas * kursEmas) * 0.025;
+                totalZakat += zakatEmas;
+                output += `<p>💰 <b>Zakat Emas:</b> Rp ${zakatEmas.toLocaleString()}</p>`;
+                argumenText += `Saat ini Anda diwajibkan untuk mengeluarkan zakat karena memiliki ${emas} gram emas selama ${haul} tahun.<br>`;
+            } else {
+                output += `<p>❌ <b>Emas</b> belum mencapai nisab atau haul.</p>`;
+            }
+        }
+
+        // Zakat Pertanian
+        if (document.getElementById("chkPertanian").checked) {
+            const panen = Number(document.getElementById("hasilPanen").value);
+            const jenis = document.getElementById("irigasi").value;
+            const nisab = 520;
+            if (panen >= nisab) {
+                const tarif = jenis === "alami" ? 0.10 : 0.05;
+                const zakatPertanian = panen * kursEmas * tarif / 10;
+                totalZakat += zakatPertanian;
+                output += `<p>🌾 <b>Zakat Pertanian (${jenis}):</b> Rp ${zakatPertanian.toLocaleString()}</p>`;
+                argumenText += `Anda diwajibkan zakat hasil pertanian sebesar ${panen} kg dengan irigasi ${jenis}.<br>`;
+            } else {
+                output += `<p>❌ <b>Hasil panen</b> belum mencapai nisab.</p>`;
+            }
+        }
+
+        // Zakat Penghasilan
+        if (document.getElementById("chkPenghasilan").checked) {
+            const penghasilan = Number(document.getElementById("penghasilan").value);
+            const pengeluaran = Number(document.getElementById("pengeluaran").value);
+            const bersih = penghasilan - pengeluaran;
+            const nisab = 85 * kursEmas;
+            if (bersih * 12 >= nisab) {
+                const zakatPenghasilan = bersih * 0.025;
+                totalZakat += zakatPenghasilan;
+                output += `<p>💼 <b>Zakat Penghasilan:</b> Rp ${zakatPenghasilan.toLocaleString()}</p>`;
+                argumenText += `Penghasilan bersih Anda sebesar Rp ${bersih.toLocaleString()} memenuhi nisab tahunan, maka wajib zakat.<br>`;
+            } else {
+                output += `<p>❌ <b>Penghasilan</b> belum mencapai nisab tahunan.</p>`;
+            }
+        }
+
+        // Harta Lain
+        if (document.getElementById("chkHartaLain").checked) {
+            const perak = Number(document.getElementById("perak").value) * 13000;
+            const uang = Number(document.getElementById("uang").value);
+            const perniagaan = Number(document.getElementById("perniagaan").value);
+            const peternakan = Number(document.getElementById("peternakan").value);
+            const pertambangan = Number(document.getElementById("pertambangan").value);
+            const investasi = Number(document.getElementById("investasi").value);
+            const tabungan = Number(document.getElementById("tabungan").value);
+            const rikaz = Number(document.getElementById("rikaz").value);
+
+            const totalHarta = perak + uang + perniagaan + peternakan + pertambangan + investasi + tabungan + rikaz;
+            const nisab = 85 * kursEmas;
+
+            if (totalHarta >= nisab) {
+                const zakatHarta = (perak + uang + perniagaan + investasi + tabungan) * 0.025 
+                                 + rikaz * 0.20 
+                                 + peternakan * 0.025 
+                                 + pertambangan * 0.025;
+                totalZakat += zakatHarta;
+                output += `<p>🏦 <b>Zakat Harta Lain:</b> Rp ${zakatHarta.toLocaleString()}</p>`;
+                argumenText += `Anda juga memiliki total harta senilai Rp ${totalHarta.toLocaleString()} yang telah mencapai nisab, maka wajib zakat.<br>`;
+            } else {
+                output += `<p>❌ <b>Harta lain</b> belum mencapai nisab.</p>`;
+            }
+        }
+
+        output += `<hr><h3 style="color:#4f46e5;">💲 Total Zakat: Rp ${totalZakat.toLocaleString()}</h3>`;
+        document.getElementById("hasil").innerHTML = output;
+
+        // Paragraf hukum logika
+        document.getElementById("logika").innerHTML = `
+            <strong>Hukum Logika:</strong> 
+            Pada perhitungan zakat di atas digunakan <em>hukum konjungsi (AND)</em> dan <em>implikasi</em>. 
+            Hukum konjungsi berlaku karena seseorang hanya wajib zakat jika dua kondisi terpenuhi sekaligus 
+            (jumlah harta ≥ nisab <strong>DAN</strong> telah mencapai haul). 
+            Hukum implikasi digunakan karena jika syarat-syarat tersebut benar, maka kesimpulannya 
+            (wajib zakat) juga benar.`;
+
+        // Paragraf argumen logis
+        document.getElementById("argumen").innerHTML = `
+            <strong>Argumen Logis:</strong> ${argumenText || "Belum ada data yang memenuhi syarat wajib zakat."}`;
+    }
+</script>
+
+</body>
+</html>
